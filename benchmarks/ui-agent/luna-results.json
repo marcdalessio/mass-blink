@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "tasks": {
+    "task-citrine": {
+      "size_px": [
+        1280,
+        800
+      ],
+      "initial": {
+        "mean_absolute_rgb_channel_error_0_to_255": 9.391759114583333,
+        "normalized_mean_absolute_rgb_error": 0.0368304279003268,
+        "fraction_px_with_max_channel_error_gt_5": 0.2577158203125,
+        "fraction_nonidentical_pixels": 0.266380859375,
+        "pixel_exact": false
+      },
+      "visual-only": {
+        "mean_absolute_rgb_channel_error_0_to_255": 1.7946988932291668,
+        "normalized_mean_absolute_rgb_error": 0.007038034875408497,
+        "fraction_px_with_max_channel_error_gt_5": 0.0,
+        "fraction_nonidentical_pixels": 0.9146884765625,
+        "pixel_exact": false,
+        "relative_reduction_in_mean_absolute_rgb_error": 0.8089070565659638,
+        "solver_captures": 4
+      },
+      "mass-blink": {
+        "mean_absolute_rgb_channel_error_0_to_255": 0.003611328125,
+        "normalized_mean_absolute_rgb_error": 1.4162071078431372e-05,
+        "fraction_px_with_max_channel_error_gt_5": 0.0,
+        "fraction_nonidentical_pixels": 0.003736328125,
+        "pixel_exact": false,
+        "relative_reduction_in_mean_absolute_rgb_error": 0.9996154790512681,
+        "solver_captures": 4
+      }
+    },
+    "task-lantern": {
+      "size_px": [
+        390,
+        844
+      ],
+      "initial": {
+        "mean_absolute_rgb_channel_error_0_to_255": 12.541061084781465,
+        "normalized_mean_absolute_rgb_error": 0.04918063170502535,
+        "fraction_px_with_max_channel_error_gt_5": 0.330468465184105,
+        "fraction_nonidentical_pixels": 0.33580933284724757,
+        "pixel_exact": false
+      },
+      "visual-only": {
+        "mean_absolute_rgb_channel_error_0_to_255": 2.957664965366387,
+        "normalized_mean_absolute_rgb_error": 0.011598686138691715,
+        "fraction_px_with_max_channel_error_gt_5": 0.015168914813464577,
+        "fraction_nonidentical_pixels": 0.874899744804958,
+        "pixel_exact": false,
+        "relative_reduction_in_mean_absolute_rgb_error": 0.764161505524002,
+        "solver_captures": 4
+      },
+      "mass-blink": {
+        "mean_absolute_rgb_channel_error_0_to_255": 0.4186251873455665,
+        "normalized_mean_absolute_rgb_error": 0.0016416674013551627,
+        "fraction_px_with_max_channel_error_gt_5": 0.008688783570300158,
+        "fraction_nonidentical_pixels": 0.013324826831935836,
+        "pixel_exact": false,
+        "relative_reduction_in_mean_absolute_rgb_error": 0.9666196357297416,
+        "solver_captures": 5
+      }
+    }
+  },
+  "mean_over_tasks": {
+    "initial": {
+      "mean_absolute_rgb_channel_error_0_to_255": 10.966410099682399,
+      "normalized_mean_absolute_rgb_error": 0.04300552980267608,
+      "fraction_px_with_max_channel_error_gt_5": 0.29409214274830253,
+      "fraction_nonidentical_pixels": 0.3010950961111238
+    },
+    "visual-only": {
+      "mean_absolute_rgb_channel_error_0_to_255": 2.376181929297777,
+      "normalized_mean_absolute_rgb_error": 0.009318360507050106,
+      "fraction_px_with_max_channel_error_gt_5": 0.007584457406732289,
+      "fraction_nonidentical_pixels": 0.8947941106837289,
+      "relative_reduction_in_mean_absolute_rgb_error": 0.7865342810449829,
+      "solver_captures": 4.0
+    },
+    "mass-blink": {
+      "mean_absolute_rgb_channel_error_0_to_255": 0.21111825773528323,
+      "normalized_mean_absolute_rgb_error": 0.0008279147362167971,
+      "fraction_px_with_max_channel_error_gt_5": 0.004344391785150079,
+      "fraction_nonidentical_pixels": 0.008530577478467917,
+      "relative_reduction_in_mean_absolute_rgb_error": 0.9831175573905049,
+      "solver_captures": 4.5
+    }
+  }
+}

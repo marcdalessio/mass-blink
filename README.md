@@ -22,6 +22,8 @@ In the original 0.1.0 controlled trial on a local copy of a real artist's portfo
 
 The local regression gate caught unintended changes during intermediate proposals. See the [complete test results and methodology](benchmarks/website-trial.md) for per-view scores, the gate outcomes and timing scope.
 
+A same-machine rerun with the 0.2.0 engine processed 100 comparisons of the same four website views in 11.52 seconds, evaluating 130,575 patches (about 11,337 regions per second). The published 0.1.0 engine took 12.06 seconds in that rerun. Evaluating 100 new edit gates on precomputed comparison maps took 2.68 seconds. These timings exclude browser capture, artifact writing and agent inference. See the [0.2 throughput results](benchmarks/throughput-0.2.json).
+
 ## Independent blind benchmarks
 
 Version 0.2 improves the edit gate and introduces localized crop evidence, multi-view suites, experimental feature comparison modes, optional integer registration and explicit landmark alignment. Its pixel gate was frozen before two independent 64-case raster holdouts were evaluated, one with standard UI and graphic scenes and one with anti-aliased, textured and high-DPR scenes.
@@ -37,6 +39,8 @@ See the [blind gate benchmark](benchmarks/blind-gates.md) for the frozen protoco
 
 In two paired agent studies, visual-only and Mass Blink-assisted coding agents independently corrected original desktop and mobile fixtures and a real responsive portfolio site. The Mass Blink agent reached exact equality on both synthetic pages, while the visual-only agent reached one exact and one close match, using six screenshots each. Both agents restored all seven real-site views pixel-for-pixel, including three unseen views. The Mass Blink agent used eight screenshots compared with twelve for visual inspection alone. The [paired agent study](benchmarks/agent-trial.md) includes the method and measured errors.
 
+A follow-up on the same synthetic pages using a lower-cost model (`gpt-6-luna`) found **91.12% less final RGB error** with Mass Blink than with visual inspection alone, using nine captures compared with eight. Both solutions retained some pixel differences. This is a separate small paired repeat with fresh agents.
+
 ## Visual examples
 
 The Caracalla example shows a 2D photographic reference, its aligned flat-shaded 3D projection and the resulting heatmap. The second row demonstrates a controlled geometry edit, moving four nose-tip vertices by just 0.012 units laterally while keeping the camera and per-plane colors fixed. Only 768 pixels (0.23% of the 532 × 617 image) differ above the configured RGB tolerance, yet Mass Blink's highest-scoring region identifies the nose.
@@ -51,9 +55,21 @@ In the synthetic UI example, the button is displaced by only two pixels and the 
 
 Requires Python 3.9 or newer.
 
+With [uv](https://docs.astral.sh/uv/), install the CLI into an isolated tool environment directly from GitHub:
+
+```sh
+uv tool install git+https://github.com/marcdalessio/mass-blink.git
+mass-blink --version
+```
+
+Alternatively use a virtual environment and a current version of pip:
+
 ```sh
 git clone https://github.com/marcdalessio/mass-blink.git
 cd mass-blink
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install .
 mass-blink --help
 ```
@@ -77,11 +93,11 @@ The output contains the following files.
 
 Use `--json` to print the same report to stdout. Set `--ignore X,Y,W,H` (repeatable) for intentional dynamic regions like a clock or rotating ad. Set `--tolerance` for render noise, expressed in RGB channel levels (default 5 of 255). A nonzero tolerance makes the comparison intentionally insensitive to small pixel variations.
 
-The score is a normalized error in [0, 1]; lower is closer to the supplied reference. Zero is an exact match within the configured tolerance. The score measures agreement with the supplied reference.
+The score is a normalized error in [0, 1]; lower is closer to the supplied reference. Zero means no measured residual exceeds the selected tolerance. Use `--mode pixel --tolerance 0` to verify equality of included RGB pixels. The score measures agreement with the supplied reference.
 
 ## Comparison modes (experimental)
 
-The default `--mode pixel` preserves the original exact screenshot comparison. For approximately matching images, choose a signal that reflects the kind of agreement you need.
+The default `--mode pixel` preserves the original screenshot residual comparison. For approximately matching images, choose a signal that reflects the kind of agreement you need.
 
 | Mode | Measures | Useful for |
 |---|---|---|
@@ -266,7 +282,17 @@ Give the agent [this skill](skills/mass-blink/SKILL.md) as a workflow, or use th
 
 If there is no reference design, capture a baseline to detect unintended changes and evaluate requested visual improvements against the user's design requirements. An image-difference score alone cannot define what a better design looks like.
 
-For Codex, install the package in the agent's environment and copy the `skills/mass-blink` folder into your Codex skills directory. The instructions are portable to agents that support Markdown workflows.
+Install the CLI in the agent's environment first. The [`mass-blink` skill](skills/mass-blink/SKILL.md) contains the visual correction workflow. You can install it with the [open Skills CLI](https://github.com/vercel-labs/skills) (requires Node.js 22.20 or newer):
+
+```sh
+# Claude Code
+npx skills add marcdalessio/mass-blink --skill mass-blink -a claude-code -g
+
+# Codex
+npx skills add marcdalessio/mass-blink --skill mass-blink -a codex -g
+```
+
+Omit `-g` to install for the current project instead of your user account. You can also copy the `skills/mass-blink` folder into an agent's skill directory manually. Other agents can read the same Markdown workflow.
 
 ## Try it without screenshots of your own
 

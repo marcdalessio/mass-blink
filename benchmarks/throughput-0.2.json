@@ -1,0 +1,29 @@
+{
+  "comparison_count_per_engine": 100,
+  "views": 4,
+  "timing_scope": "image decoding, pixel residuals, patch scores and ranked regions; no artifact writes",
+  "engines": {
+    "published_0_1": {
+      "comparisons": 100,
+      "patches": 130575,
+      "total_seconds": 12.05788171,
+      "median_seconds": 0.14416258299999996,
+      "patches_per_second": 10829.016500610536,
+      "comparisons_per_second": 8.293330653349061
+    },
+    "current_0_2": {
+      "comparisons": 100,
+      "patches": 130575,
+      "total_seconds": 11.517231418000009,
+      "median_seconds": 0.1333482084999993,
+      "patches_per_second": 11337.360105131465,
+      "comparisons_per_second": 8.682642240192584
+    }
+  },
+  "current_gate_only": {
+    "count": 100,
+    "median_seconds": 0.03213689600000258,
+    "total_seconds": 2.6823012090000127,
+    "timing_scope": "precomputed before/after comparisons; no file decoding, artifacts or agent inference"
+  }
+}
