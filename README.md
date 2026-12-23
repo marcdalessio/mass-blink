@@ -24,13 +24,13 @@ The local regression gate caught unintended changes during intermediate proposal
 
 ## Visual examples
 
-The synthetic UI example shows how the comparison identifies a displaced button and a changed card fill. The improved version reduces the visual error.
+The Caracalla example shows a 2D photographic reference, its aligned flat-shaded 3D projection and the resulting heatmap. The second row demonstrates a controlled geometry edit, moving four nose-tip vertices by just 0.012 units laterally while keeping the camera and per-plane colors fixed. Only 768 pixels (0.23% of the 532 × 617 image) differ above the configured RGB tolerance, yet Mass Blink's highest-scoring region identifies the nose.
+
+![Caracalla photograph, 3D projection, and a subtle synthetic nose displacement with Mass Blink heatmaps](assets/geometry-comparison.png)
+
+In the synthetic UI example, the button is displaced by only two pixels and the card color differs from the reference by at most six RGB channel levels. Mass Blink highlights both subtle changes and verifies the corrected render.
 
 ![Reference, current UI, Mass Blink heatmap, and improved render](assets/ui-comparison.png)
-
-The 3D example projects an original mechanical fixture from the same orthographic camera before and after a geometry change. The heatmap identifies the displaced component. Any coding or modeling agent can use such a comparison to evaluate rendered output against a flat reference image.
-
-![3D target and modified fixture shown alongside the Mass Blink heatmap](assets/geometry-comparison.png)
 
 ## Install
 
@@ -111,7 +111,7 @@ mass-blink gate examples/generated/target.png examples/generated/before.png exam
 The first gate should accept an improvement; the second should reject a visually disruptive edit even when the average score improves.
 
 
-The original 3D example can also be generated locally:
+An independent mechanical fixture example can also be generated locally:
 
 ```sh
 python examples/geometry_demo.py

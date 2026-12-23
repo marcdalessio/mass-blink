@@ -37,8 +37,8 @@ def screenshot(*, button_offset=0, card_color="#ffffff", regress=False):
 def main():
     OUT.mkdir(exist_ok=True)
     screenshot().save(OUT / "target.png")
-    screenshot(button_offset=58, card_color="#d2e0f0").save(OUT / "before.png")
-    screenshot(button_offset=12).save(OUT / "after.png")
+    screenshot(button_offset=2, card_color="#f9faff").save(OUT / "before.png")
+    screenshot().save(OUT / "after.png")
     screenshot(regress=True).save(OUT / "regression.png")
 
 
