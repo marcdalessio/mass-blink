@@ -1,0 +1,16 @@
+{
+  "frozen_at_utc": "2026-12-23T18:28:44.241076+00:00",
+  "sha256": {
+    "src/mass_blink/landmarks.py": "3d6ec9ebe9cc8ea72b79e7198c2f6ce2a1668ccf510c21cd7b1ca82612d34972",
+    "src/mass_blink/registration.py": "4fb6a24a751824b42f27178b3afcc51c9e4877c3ac9f8b493f7b95694d28e389",
+    "src/mass_blink/engine.py": "7393ac06929d11272adfb84a2a1d0517f088ccf8743d749fbcb9a48c397e9018",
+    "benchmarks/landmarks/evaluate.py": "46f084823e7778bedbbd6ff77c29d47362b4922dfd903ee12be13486d53f6575",
+    "benchmarks/landmarks/protocol.md": "38010e8911aabeba5d464377735cb0ea4d9423ad6189d84fa2723534093066b9"
+  },
+  "release_targets": {
+    "valid_acceptance_min": 0.9,
+    "accuracy_among_accepted_within_1px_min": 0.95,
+    "unsafe_accepted_max": 0,
+    "exact_mask_replay": 1
+  }
+}

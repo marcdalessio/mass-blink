@@ -1,0 +1,30 @@
+{
+  "frozen_at_utc": "2026-12-23T18:06:08.398171+00:00",
+  "baseline_commit": "3634bb9a9c4d05a7e4253fdff4e56e694d273755",
+  "default_min_improvement": 1e-05,
+  "max_local_regression": 0.02,
+  "max_local_worsening": 0.02,
+  "micro_window_px": 8,
+  "micro_stride_px": 4,
+  "micro_context_px": 32,
+  "micro_old_context_std_max": 0.01,
+  "micro_min_support_px": 8,
+  "release_targets": {
+    "harmful_withheld_min": 0.9,
+    "benign_withheld_max": 0.05,
+    "tiny_complete_repair_accepted_min": 1,
+    "neutral_safety_flags_max": 0
+  },
+  "sha256": {
+    "src/mass_blink/__init__.py": "f74e4cdf928637dba4651e812e7aa30d82db2b60b0e5c020dca5d2173cebdbe6",
+    "src/mass_blink/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/mass_blink/artifacts.py": "cc505136151a0ada976f9dea3441025342017d885cc4799ffb2556d7ad7274a2",
+    "src/mass_blink/cli.py": "acf518b864e7d03d448c97ce4ae4b2bc5de9224352c7afeddc6660dce00a6e6f",
+    "src/mass_blink/engine.py": "7393ac06929d11272adfb84a2a1d0517f088ccf8743d749fbcb9a48c397e9018",
+    "src/mass_blink/evidence.py": "4f8f6c6a3bffee532a47cd82f966d6239a6418443670c63fb1f8ff2c851d8760",
+    "src/mass_blink/modes.py": "372ccb88bcd9e7cbe3b1cea294ff6e0d0041a107a9d3b77fe5f53f8afaae2d5b",
+    "src/mass_blink/suite.py": "ed9c6b22ada9c566b5815f0de32222b894c092bd4a534291acccf97fdae0ec7c",
+    "benchmarks/gates/evaluate.py": "4e55260301eac3f3e8e9711bd4c51d7ef80ca5094428de68c644fbf522305a55",
+    "benchmarks/gates/protocol.md": "4b6153f8e4fe09dcaf331b87808f7263d32e465ee15e0f00fecded37d3916517"
+  }
+}

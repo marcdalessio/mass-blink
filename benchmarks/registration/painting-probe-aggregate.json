@@ -1,0 +1,8 @@
+{
+  "pairs": 7,
+  "original_cross_domain_accepted": 0,
+  "shifted_cross_domain_accepted": 0,
+  "both_cross_domain_accepted": 0,
+  "relative_recovery_within_1px_among_both": 0,
+  "same_painting_shift_controls_exact": 7
+}

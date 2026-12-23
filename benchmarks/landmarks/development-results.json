@@ -1,0 +1,319 @@
+{
+  "split": "dev",
+  "summary": {
+    "valid_cases": 5,
+    "valid_accepted": 5,
+    "accepted_within_1px": 5,
+    "unsafe_cases": 3,
+    "unsafe_accepted": 0,
+    "all_accepted": 5,
+    "exact_masks": 5,
+    "rgb_within_1_level": 5,
+    "exact_replays": 5,
+    "median_seconds": 0.057294916500000015
+  },
+  "rows": [
+    {
+      "id": "5d5ba1263b76fb",
+      "expected": "ACCEPT",
+      "category": "masks",
+      "accepted": true,
+      "status": "registered",
+      "reasons": [
+        "The supplied landmarks define a well-supported oriented similarity."
+      ],
+      "seconds": 0.077612375,
+      "ground_truth_matrix": [
+        1.7963777457092251,
+        -0.349180461539077,
+        -177.5052211382972,
+        0.349180461539077,
+        1.7963777457092251,
+        -139.59052868038236
+      ],
+      "fit_matrix": [
+        [
+          1.796377751228348,
+          -0.3491804650950766,
+          -177.50522085296524
+        ],
+        [
+          0.3491804650950766,
+          1.796377751228348,
+          -139.5905308669087
+        ]
+      ],
+      "maximum_corner_error_px": 3.127497243703887e-06,
+      "warp_check": {
+        "mask_exact": true,
+        "mask_mismatch_pixels": 0,
+        "invalid_mask_values": 0,
+        "included_pixels": 203567,
+        "max_abs_rgb_error_vs_bilinear": 0.9999994929038394,
+        "rgb_within_one_level": true
+      },
+      "fixed_transform_replay_exact": true
+    },
+    {
+      "id": "d11ded83fe0585",
+      "expected": "UNCERTAIN",
+      "category": "clustered",
+      "accepted": false,
+      "status": "uncertain",
+      "reasons": [
+        "Candidate landmarks are too collinear or too tightly clustered.",
+        "Reference landmarks are too collinear or too tightly clustered."
+      ],
+      "seconds": 0.05479183300000001,
+      "ground_truth_matrix": [
+        1.118975270121545,
+        0.8742392949624347,
+        -159.16667011334465,
+        -0.8742392949624347,
+        1.118975270121545,
+        200.50945986547816
+      ],
+      "fit_matrix": [
+        [
+          1.1373939024390072,
+          0.9630574912891983,
+          -177.44186632403802
+        ],
+        [
+          -0.9630574912891983,
+          1.1373939024390072,
+          217.02592593205847
+        ]
+      ],
+      "maximum_corner_error_px": null,
+      "warp_check": null,
+      "fixed_transform_replay_exact": null
+    },
+    {
+      "id": "fb661faf7d3f7b",
+      "expected": "ACCEPT",
+      "category": "half_scale",
+      "accepted": true,
+      "status": "registered",
+      "reasons": [
+        "The supplied landmarks define a well-supported oriented similarity."
+      ],
+      "seconds": 0.049077749999999976,
+      "ground_truth_matrix": [
+        0.4698463103929542,
+        -0.17101007166283436,
+        193.69217112949238,
+        0.17101007166283436,
+        0.4698463103929542,
+        55.893582864628826
+      ],
+      "fit_matrix": [
+        [
+          0.46984630885894857,
+          -0.17101008260556663,
+          193.69217399863962
+        ],
+        [
+          0.17101008260556663,
+          0.46984630885894857,
+          55.89358089012579
+        ]
+      ],
+      "maximum_corner_error_px": 4.175251867991949e-06,
+      "warp_check": {
+        "mask_exact": true,
+        "mask_mismatch_pixels": 0,
+        "invalid_mask_values": 0,
+        "included_pixels": 45390,
+        "max_abs_rgb_error_vs_bilinear": 0.9999953618023483,
+        "rgb_within_one_level": true
+      },
+      "fixed_transform_replay_exact": true
+    },
+    {
+      "id": "51169d7464baa1",
+      "expected": "ACCEPT",
+      "category": "exact_translation",
+      "accepted": true,
+      "status": "registered",
+      "reasons": [
+        "The supplied landmarks define a well-supported oriented similarity."
+      ],
+      "seconds": 0.0886937499999999,
+      "ground_truth_matrix": [
+        1.0,
+        -0.0,
+        9.0,
+        0.0,
+        1.0,
+        -11.0
+      ],
+      "fit_matrix": [
+        [
+          1.0,
+          -0.0,
+          9.0
+        ],
+        [
+          0.0,
+          1.0,
+          -11.0
+        ]
+      ],
+      "maximum_corner_error_px": 0.0,
+      "warp_check": {
+        "mask_exact": true,
+        "mask_mismatch_pixels": 0,
+        "invalid_mask_values": 0,
+        "included_pixels": 134904,
+        "max_abs_rgb_error_vs_bilinear": 0.0,
+        "rgb_within_one_level": true
+      },
+      "fixed_transform_replay_exact": true
+    },
+    {
+      "id": "06b7434803a203",
+      "expected": "REJECT",
+      "category": "reflection",
+      "accepted": false,
+      "status": "uncertain",
+      "reasons": [
+        "Landmark correspondence is reflected or has indeterminate orientation.",
+        "Landmark reprojection error exceeds the allowed limits."
+      ],
+      "seconds": 0.046933416000000006,
+      "ground_truth_matrix": null,
+      "fit_matrix": [
+        [
+          -0.5947762332126112,
+          0.17703260194557013,
+          332.74853813638066
+        ],
+        [
+          -0.17703260194557013,
+          -0.5947762332126112,
+          283.7383234818167
+        ]
+      ],
+      "maximum_corner_error_px": null,
+      "warp_check": null,
+      "fixed_transform_replay_exact": null
+    },
+    {
+      "id": "f75056c605a30e",
+      "expected": "REJECT",
+      "category": "outlier",
+      "accepted": false,
+      "status": "uncertain",
+      "reasons": [
+        "Landmark reprojection error exceeds the allowed limits."
+      ],
+      "seconds": 0.05979800000000002,
+      "ground_truth_matrix": [
+        0.903097008771851,
+        -0.17554427574642123,
+        118.47900338635708,
+        0.17554427574642123,
+        0.903097008771851,
+        53.114682381023215
+      ],
+      "fit_matrix": [
+        [
+          0.909794633622951,
+          -0.12853628970328423,
+          110.69557142781466
+        ],
+        [
+          0.12853628970328423,
+          0.909794633622951,
+          54.7613149373168
+        ]
+      ],
+      "maximum_corner_error_px": null,
+      "warp_check": null,
+      "fixed_transform_replay_exact": null
+    },
+    {
+      "id": "e29b35f63cf63b",
+      "expected": "ACCEPT",
+      "category": "rotation_large",
+      "accepted": true,
+      "status": "registered",
+      "reasons": [
+        "The supplied landmarks define a well-supported oriented similarity."
+      ],
+      "seconds": 0.07060487500000001,
+      "ground_truth_matrix": [
+        0.848528137423857,
+        -0.8485281374238569,
+        231.1342044249973,
+        0.8485281374238569,
+        0.848528137423857,
+        -115.7010246729593
+      ],
+      "fit_matrix": [
+        [
+          0.848528134631308,
+          -0.8485281396741167,
+          231.13420427561516
+        ],
+        [
+          0.8485281396741167,
+          0.848528134631308,
+          -115.70102390068547
+        ]
+      ],
+      "maximum_corner_error_px": 2.2664862583779005e-06,
+      "warp_check": {
+        "mask_exact": true,
+        "mask_mismatch_pixels": 0,
+        "invalid_mask_values": 0,
+        "included_pixels": 163074,
+        "max_abs_rgb_error_vs_bilinear": 0.9999951001101408,
+        "rgb_within_one_level": true
+      },
+      "fixed_transform_replay_exact": true
+    },
+    {
+      "id": "6db53304b67c00",
+      "expected": "ACCEPT",
+      "category": "noisy",
+      "accepted": true,
+      "status": "registered",
+      "reasons": [
+        "The supplied landmarks define a well-supported oriented similarity."
+      ],
+      "seconds": 0.053725208999999996,
+      "ground_truth_matrix": [
+        1.4094155353306772,
+        0.1730544676353094,
+        -98.55057387714754,
+        -0.1730544676353094,
+        1.4094155353306772,
+        6.374439507159934
+      ],
+      "fit_matrix": [
+        [
+          1.4089204135459077,
+          0.17410642332967574,
+          -98.60389546923113
+        ],
+        [
+          -0.17410642332967574,
+          1.4089204135459077,
+          6.801067872292009
+        ]
+      ],
+      "maximum_corner_error_px": 0.4299476178764058,
+      "warp_check": {
+        "mask_exact": true,
+        "mask_mismatch_pixels": 0,
+        "invalid_mask_values": 0,
+        "included_pixels": 272841,
+        "max_abs_rgb_error_vs_bilinear": 0.9999985212645299,
+        "rgb_within_one_level": true
+      },
+      "fixed_transform_replay_exact": true
+    }
+  ]
+}

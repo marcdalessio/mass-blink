@@ -6,3 +6,9 @@ build/
 dist/
 reports/
 examples/generated/
+benchmarks/gates/fixtures/
+benchmarks/gates/*_manifest.json
+benchmarks/registration/**/fixtures/
+benchmarks/registration/**/*_manifest.json
+benchmarks/landmarks/fixtures/
+benchmarks/landmarks/*_manifest.json

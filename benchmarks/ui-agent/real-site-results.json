@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "views": {
+    "visible": {
+      "home-desktop": {
+        "size_px": [
+          1440,
+          900
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 9.726482767489712,
+          "normalized_mean_absolute_rgb_error": 0.03814306967643024,
+          "fraction_px_with_max_channel_error_gt_5": 0.5895393518518518,
+          "fraction_nonidentical_pixels": 0.8924598765432099,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      },
+      "home-mobile": {
+        "size_px": [
+          390,
+          844
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 7.9885628063353185,
+          "normalized_mean_absolute_rgb_error": 0.031327697279746346,
+          "fraction_px_with_max_channel_error_gt_5": 0.2612133916636286,
+          "fraction_nonidentical_pixels": 0.605972779195528,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      },
+      "journal-desktop": {
+        "size_px": [
+          1440,
+          900
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 6.124547582304527,
+          "normalized_mean_absolute_rgb_error": 0.024017833656096183,
+          "fraction_px_with_max_channel_error_gt_5": 0.05697222222222222,
+          "fraction_nonidentical_pixels": 0.05962268518518519,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      },
+      "landscapes-desktop": {
+        "size_px": [
+          1440,
+          900
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 19.46682716049383,
+          "normalized_mean_absolute_rgb_error": 0.07634049866860325,
+          "fraction_px_with_max_channel_error_gt_5": 0.6451527777777778,
+          "fraction_nonidentical_pixels": 0.8709390432098766,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      }
+    },
+    "holdout": {
+      "home-mobile-wide": {
+        "size_px": [
+          430,
+          932
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 9.369671790265162,
+          "normalized_mean_absolute_rgb_error": 0.03674381094221632,
+          "fraction_px_with_max_channel_error_gt_5": 0.29322786705260007,
+          "fraction_nonidentical_pixels": 0.6272656951791596,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      },
+      "home-tablet": {
+        "size_px": [
+          1024,
+          768
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 7.849040985107422,
+          "normalized_mean_absolute_rgb_error": 0.030780552882774204,
+          "fraction_px_with_max_channel_error_gt_5": 0.5862134297688802,
+          "fraction_nonidentical_pixels": 0.8928642272949219,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      },
+      "portraits-desktop": {
+        "size_px": [
+          1440,
+          900
+        ],
+        "initial": {
+          "mean_absolute_rgb_channel_error_0_to_255": 3.36254012345679,
+          "normalized_mean_absolute_rgb_error": 0.013186431856693295,
+          "fraction_px_with_max_channel_error_gt_5": 0.2703935185185185,
+          "fraction_nonidentical_pixels": 0.679141975308642,
+          "pixel_exact": false
+        },
+        "visual-only": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        },
+        "mass-blink": {
+          "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+          "normalized_mean_absolute_rgb_error": 0.0,
+          "fraction_px_with_max_channel_error_gt_5": 0.0,
+          "fraction_nonidentical_pixels": 0.0,
+          "pixel_exact": true,
+          "relative_reduction_in_mean_absolute_rgb_error": 1.0
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "visible": {
+      "initial": {
+        "views": 4,
+        "pixel_exact_views": 0,
+        "mean_absolute_rgb_channel_error_0_to_255": 10.826605079155847,
+        "mean_fraction_px_gt_5": 0.3882194358788701
+      },
+      "visual-only": {
+        "views": 4,
+        "pixel_exact_views": 4,
+        "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+        "mean_fraction_px_gt_5": 0.0
+      },
+      "mass-blink": {
+        "views": 4,
+        "pixel_exact_views": 4,
+        "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+        "mean_fraction_px_gt_5": 0.0
+      }
+    },
+    "holdout": {
+      "initial": {
+        "views": 3,
+        "pixel_exact_views": 0,
+        "mean_absolute_rgb_channel_error_0_to_255": 6.860417632943125,
+        "mean_fraction_px_gt_5": 0.3832782717799996
+      },
+      "visual-only": {
+        "views": 3,
+        "pixel_exact_views": 3,
+        "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+        "mean_fraction_px_gt_5": 0.0
+      },
+      "mass-blink": {
+        "views": 3,
+        "pixel_exact_views": 3,
+        "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+        "mean_fraction_px_gt_5": 0.0
+      }
+    },
+    "all": {
+      "initial": {
+        "views": 7,
+        "pixel_exact_views": 0,
+        "mean_absolute_rgb_channel_error_0_to_255": 9.126810459350393,
+        "mean_fraction_px_gt_5": 0.3861017941222113
+      },
+      "visual-only": {
+        "views": 7,
+        "pixel_exact_views": 7,
+        "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+        "mean_fraction_px_gt_5": 0.0
+      },
+      "mass-blink": {
+        "views": 7,
+        "pixel_exact_views": 7,
+        "mean_absolute_rgb_channel_error_0_to_255": 0.0,
+        "mean_fraction_px_gt_5": 0.0
+      }
+    }
+  },
+  "capture_rounds": {
+    "visual-only": 3,
+    "visual-only-screenshots": 12,
+    "visual-only-count_source": "saved complete round directories, corroborating solver reports",
+    "mass-blink": 2,
+    "mass-blink-screenshots": 8,
+    "mass-blink-count_source": "saved complete round directories, corroborating solver reports"
+  },
+  "source_verification": {
+    "visual-only": {
+      "changed_files": [
+        "styles.css"
+      ],
+      "extra_files": []
+    },
+    "mass-blink": {
+      "changed_files": [
+        "styles.css"
+      ],
+      "extra_files": []
+    }
+  }
+}

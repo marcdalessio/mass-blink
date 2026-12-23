@@ -1,0 +1,22 @@
+{
+  "frozen_at_utc": "2026-12-23T18:21:37.642866+00:00",
+  "prior_run": "initial 32-case holdout, one unsafe approval; preserved separately",
+  "revision": "independent cardinal/diagonal and 2D annular search outside trusted max shift, only for diagnostic competing-shift abstention; no threshold relaxation",
+  "sha256": {
+    "src/mass_blink/registration.py": "4fb6a24a751824b42f27178b3afcc51c9e4877c3ac9f8b493f7b95694d28e389",
+    "src/mass_blink/engine.py": "7393ac06929d11272adfb84a2a1d0517f088ccf8743d749fbcb9a48c397e9018",
+    "src/mass_blink/modes.py": "372ccb88bcd9e7cbe3b1cea294ff6e0d0041a107a9d3b77fe5f53f8afaae2d5b",
+    "benchmarks/registration/evaluate.py": "9f9fddf1e84cdee461c01f558e7dc34eb96e4b63ade2722305345c7bc1d46d38",
+    "benchmarks/registration/protocol.md": "252bee74de5157585123e8d879054bc5e5b4bfe60ce48a8d2f9e114ee244fd26"
+  },
+  "thresholds": {
+    "min_overlap_fraction": 0.7,
+    "min_overlap_pixels": 512,
+    "min_ncc": 0.5,
+    "min_separated_margin": 0.06,
+    "min_gain_over_identity": 0.03,
+    "min_tile_agreement": 0.7,
+    "min_agreeing_tiles": 3,
+    "outside_conflict_margin": 0.06
+  }
+}

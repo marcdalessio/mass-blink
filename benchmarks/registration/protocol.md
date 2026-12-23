@@ -1,0 +1,11 @@
+# Registration evaluation protocol
+
+An independent fixture agent generated 12 development pairs and 32 disjoint holdout pairs, with known signed candidate-to-reference integer offsets and independent labels for unique translations, ambiguous images and unsupported transformations. The policy was designed by a reviewer, implemented against independent synthetic unit tests, and evaluated on development only. The reviewer found a periodic alias false approval and recommended a bounded fine-scale alternative search; that fix was applied and the development test repeated before the holdout was accessed.
+
+The automatic registration policy estimates translation only, using masked multiscale luminance structure correlation, meaningful overlap, a separated runner-up, spatial tile agreement and a confirmatory full-resolution search for competing cardinal/diagonal offsets. Both reference and candidate use their original pixel geometry. No rotation, scaling or general perspective alignment is fitted.
+
+Holdout evaluation targets: at least 95% of accepted known translations within one pixel in either axis; at least 80% acceptance coverage of known ordinary translating examples (report overall and style-transformed examples separately); at most 5% acceptance of ambiguous or out-of-model cases; no confident acceptance of uniform/periodic ambiguity; exact overlap masks, included candidate pixel values and transform replay for all accepted cases. Record exact-offset accuracy, uncertainty reasons, acceptance coverage, false approvals and elapsed time. The fixture's declared max_shift is used; any result at the search boundary is uncertain. `uncertain` is a legitimate abstention. The benchmark includes translations that are outside the search range, image pairs that differ by more than global translation and near-ambiguous content.
+
+Replay is tested independently by changing candidate pixels after the original registration and applying its saved transform, requiring the same displacement and exact new candidate pixels/mask. Timing measures the initial API call including image decoding and artifact writing, excluding replay and independent pixel verification.
+
+The frozen implementation must not be changed based on holdout labels and presented as the same blind test. Any policy change requires a separately generated new holdout.
