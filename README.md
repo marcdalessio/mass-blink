@@ -22,6 +22,16 @@ In a controlled trial on a local copy of a real artist's portfolio website, Code
 
 The local regression gate caught unintended changes during intermediate proposals. See the [complete test results and methodology](benchmarks/website-trial.md) for per-view scores, the gate outcomes and timing scope.
 
+## Visual examples
+
+The synthetic UI example shows how the comparison identifies a displaced button and a changed card fill. The improved version reduces the visual error.
+
+![Reference, current UI, Mass Blink heatmap, and improved render](assets/ui-comparison.png)
+
+The 3D example projects an original mechanical fixture from the same orthographic camera before and after a geometry change. The heatmap identifies the displaced component. Any coding or modeling agent can use such a comparison to evaluate rendered output against a flat reference image.
+
+![3D target and modified fixture shown alongside the Mass Blink heatmap](assets/geometry-comparison.png)
+
 ## Install
 
 Requires Python 3.9 or newer.
@@ -99,6 +109,14 @@ mass-blink gate examples/generated/target.png examples/generated/before.png exam
 ```
 
 The first gate should accept an improvement; the second should reject a visually disruptive edit even when the average score improves.
+
+
+The original 3D example can also be generated locally:
+
+```sh
+python examples/geometry_demo.py
+mass-blink compare examples/generated/geometry-target.png examples/generated/geometry-candidate.png --out reports/geometry
+```
 
 ## How it works
 
