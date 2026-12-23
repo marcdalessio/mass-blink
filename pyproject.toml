@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mass-blink"
+version = "0.1.0"
+description = "Multiscale visual comparison and regression gates for coding agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.23", "Pillow>=10.1"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+mass-blink = "mass_blink.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
