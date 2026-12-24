@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, compare, evaluate_gate
+from . import __version__, compare, evaluate_gate, write_inspection
 from .artifacts import write_compare_artifacts as _write_artifacts, write_json as _write_json
 from .evidence import write_gate_evidence
 from .landmarks import register_landmarks
@@ -82,6 +82,17 @@ def main(argv=None):
     check.add_argument("--max-score", type=_fraction, help="maximum allowed global score")
     check.add_argument("--max-patch-score", type=_fraction, help="maximum allowed patch score")
     _common(check)
+    inspect = commands.add_parser("inspect", help="write adaptive paired views of changed pixels")
+    inspect.add_argument("reference", type=Path)
+    inspect.add_argument("candidate", type=Path)
+    inspect.add_argument("--out", type=Path, required=True, help="directory for inspection artifacts")
+    inspect.add_argument("--budget", type=int, default=6, help="maximum detail crops, from 0 to 12")
+    inspect.add_argument("--measurements", action="store_true", help="write changed-pixel RGB measurements")
+    inspect.add_argument("--tolerance", type=float, default=5, help="RGB channel cutoff from 0 to 254")
+    inspect.add_argument("--ignore", type=_rectangle, action="append", default=[],
+                         metavar="X,Y,W,H", help="ignore a rectangle; repeat as needed")
+    inspect.add_argument("--mask", type=Path, help="same-size inclusion mask")
+    inspect.add_argument("--json", action="store_true", help="print the JSON result to stdout")
     gate = commands.add_parser("gate", help="test an edit against the previous render")
     gate.add_argument("reference", type=Path)
     gate.add_argument("before", type=Path)
@@ -125,6 +136,17 @@ def main(argv=None):
     except _UsageError as error:
         return _report_error(error, json_requested)
     try:
+        if args.command == "inspect":
+            result = compare(args.reference, args.candidate, tolerance=args.tolerance,
+                             ignore=args.ignore, mask=args.mask)
+            report = write_inspection(result, args.out, budget=args.budget, measurements=args.measurements)
+            if args.json:
+                print(json.dumps(report, indent=2, allow_nan=False))
+            else:
+                coverage = report["coverage"]
+                print(f"{coverage['covered_changed_pixels']}/{coverage['changed_pixels']} changed pixels covered; "
+                      f"{args.out / 'inspection.json'}")
+            return 0
         if args.command == "landmarks":
             report = register_landmarks(args.reference, args.candidate, args.out,
                                         points=args.points, apply_transform=args.apply_transform,

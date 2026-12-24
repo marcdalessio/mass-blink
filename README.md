@@ -95,6 +95,20 @@ Use `--json` to print the same report to stdout. Set `--ignore X,Y,W,H` (repeata
 
 The score is a normalized error in [0, 1]; lower is closer to the supplied reference. Zero means no measured residual exceeds the selected tolerance. Use `--mode pixel --tolerance 0` to verify equality of included RGB pixels. The score measures agreement with the supplied reference.
 
+## Inspect subtle or distributed visual differences (experimental)
+
+```sh
+mass-blink inspect target.png current.png --out reports/inspection --budget 6
+```
+
+This produces a clean side-by-side overview and up to six paired detail crops at a shared zoom. The first crop prioritizes a concentrated discrepancy. Subsequent crops cover remaining changes across the image so distant document elements can be inspected. For a small UI edit, try `--budget 3`. Increase the budget up to 12 when a dense document leaves changes outside the selected crops, or set it to 0 for the overview alone.
+
+Read `inspection.json` for paths to `overview.png`, the paired `detail-*.png` sheets and `uncovered.png`. The uncovered mask marks pixels above the selected RGB tolerance that remain outside all displayed detail crop boxes. Coverage counts refer to changed pixels in that union of boxes. They do not measure semantic correctness. An identical included image pair yields zero detail crops. This command supports the same size, tolerance, mask and ignored-rectangle options as pixel comparison; excluded pixels appear neutral in its evidence images.
+
+Add `--measurements` to export `measurements.json` when a task needs numerical evidence. It contains changed-only RGB means, signed candidate-minus-reference RGB offsets, support counts and source-coordinate support bounds. Start with the overview and detail sheets for semantic inspection, then request measurements for questions about colour or location. The existing `compare`, `gate` and `suite` commands remain available for numerical similarity and regression decisions.
+
+In a fresh exploratory holdout of 12 hard UI changes, the original pair yielded 2 clean identifications. Legacy three-crop and adaptive three-crop evidence each yielded 7, with adaptive selection using 15% fewer rendered pixels on changed cases. Six adaptive crops yielded 8, though the extra correct answer received identical evidence to the three-crop condition. The 12 dense document comparisons showed a small, uncertain recall improvement with a six-crop cap. See the [complete adaptive evidence study](benchmarks/adaptive-inspection.md). These are selected examples and a single run per condition.
+
 ## Comparison modes (experimental)
 
 The default `--mode pixel` preserves the original screenshot residual comparison. For approximately matching images, choose a signal that reflects the kind of agreement you need.
@@ -275,7 +289,7 @@ Mass Blink deliberately accepts files as input so any agent can capture renders 
 Give the agent [this skill](skills/mass-blink/SKILL.md) as a workflow, or use these instructions:
 
 1. Capture the target and current state at matching dimensions. Preserve the current capture as the initial baseline.
-2. Run `mass-blink compare`. Read the ranked regions, inspect the screenshots and locate the responsible component or rendering code.
+2. Run `mass-blink compare` for a score, or `mass-blink inspect --budget 3` with the target and current captures to get paired detail crops. Read the whole pair and details to locate the responsible component or rendering code; expand the inspection budget if necessary.
 3. Make a small, reversible correction and recapture the same state.
 4. Run `mass-blink gate` using the target, last accepted capture and new capture. Use `mass-blink suite` when several viewports or states must be protected.
 5. Inspect the crop evidence for improvements and any review-required areas. Recheck functionality and other relevant viewports before declaring success. Stop when the requested quality bar is reached or meaningful progress stalls.
